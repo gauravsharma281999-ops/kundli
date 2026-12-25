@@ -1,0 +1,10 @@
+.venv/
+tests/
+verify/
+tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+run.sh
+pytest.ini
+requirements-dev.txt

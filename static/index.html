@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janma Kundli</title>
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="lang"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+  <h1>☸ Janma Kundli</h1>
+  <p>Vedic birth chart and matching. Nothing you enter is saved.</p>
+</header>
+
+<main>
+<div class="modes">
+  <button type="button" data-mode="single" class="on">Kundli</button>
+  <button type="button" data-mode="match">Kundli Milan</button>
+</div>
+
+<p class="intro">New to this? Enter the date, exact time and town of birth. The time is usually on the birth certificate or hospital record; even a few minutes can change parts of the chart. Each result begins with a plain-language summary.</p>
+
+<div id="single">
+<form id="form" class="card" autocomplete="off">
+  <div class="person" data-gender></div>
+  <div class="settings"></div>
+  <button type="submit" class="primary">Generate Kundli</button>
+  <p class="error" hidden></p>
+</form>
+<section id="result" hidden>
+  <div id="summary" class="card"></div>
+  <nav id="tabs"></nav>
+  <div id="panels"></div>
+</section>
+</div>
+
+<div id="match" hidden>
+<form id="matchform" class="card" autocomplete="off">
+  <div class="couple">
+    <fieldset><legend>Bride</legend><div class="person" data-role="bride"></div></fieldset>
+    <fieldset><legend>Groom</legend><div class="person" data-role="groom"></div></fieldset>
+  </div>
+  <p><small>The traditional tables are directional: swapping bride and groom can change the score.</small></p>
+  <div class="settings"></div>
+  <button type="submit" class="primary">Match Kundlis</button>
+  <p class="error" hidden></p>
+</form>
+<section id="matchresult" hidden></section>
+</div>
+</main>
+
+<footer>
+  The astronomy (planet positions, panchang, divisional charts, dashas) is computed and verifiable.
+  Interpretations are traditional astrology, not established fact; please don't base health, money or
+  safety decisions on them.
+  <br><a href="https://github.com/gauravsharma281999-ops/kundli" target="_blank" rel="noopener">Source code (AGPL)</a>
+</footer>
+<template id="person-fields">
+  <div class="grid">
+    <label>Name <input name="name" maxlength="80" placeholder="Optional"></label>
+    <label class="gender">Gender
+      <select name="gender"><option value="">Not specified</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option></select>
+    </label>
+    <label>Date of birth <input type="date" name="date" min="1800-01-01" max="2100-12-31" required></label>
+    <label>Time of birth (24h, local) <input type="time" name="time" step="1" required></label>
+    <label class="wide">Place of birth
+      <input class="place" name="place" placeholder="Type a city, e.g. Jaipur  or  Hyderabad, Pakistan">
+      <ul class="suggestions" hidden></ul>
+      <small class="placeinfo">Pick from the list. For a village not listed, use the nearest town or enter coordinates below.</small>
+    </label>
+  </div>
+  <details>
+    <summary>Coordinates and time zone</summary>
+    <div class="grid">
+      <label>Latitude (north +) <input name="lat" type="number" step="any" min="-89" max="89"></label>
+      <label>Longitude (east +) <input name="lon" type="number" step="any" min="-180" max="180"></label>
+      <label>Time zone <input name="timezone" placeholder="From coordinates"></label>
+      <label>UTC offset override (hours) <input name="utc_offset" type="number" step="any" min="-14" max="14" placeholder="Automatic"></label>
+    </div>
+  </details>
+</template>
+<template id="setting-fields">
+  <details>
+    <summary>Calculation settings</summary>
+    <div class="grid">
+      <label>Ayanamsa
+        <select name="ayanamsa">
+          <option value="lahiri">Lahiri (standard in India)</option>
+          <option value="kp">Krishnamurti (KP)</option>
+          <option value="raman">B.V. Raman</option>
+          <option value="true_chitra">True Chitrapaksha</option>
+        </select>
+      </label>
+      <label>Rahu / Ketu
+        <select name="node"><option value="mean">Mean node</option><option value="true">True node</option></select>
+      </label>
+    </div>
+  </details>
+</template>
+<script src="/static/i18n.js"></script>
+<script src="/static/guide.js"></script>
+<script src="/static/detail.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
